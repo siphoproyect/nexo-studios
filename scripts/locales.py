@@ -167,7 +167,7 @@ def parity() -> list[str]:
             for code in sorted(files - built_in)]
     out += [f"BUILT_IN lists {code}, which has no locales/{code}.json"
             for code in sorted(built_in - files)]
-    # Nexos Estudio no publica el README traducido a cada idioma: el de
+    # Nexos Estudio Edit no publica el README traducido a cada idioma: el de
     # upstream venía con su marca, sus patrocinadores y sus insignias, y
     # retraducir veintiséis páginas de marketing no aporta nada a este fork.
     # La app sigue hablando los mismos idiomas; lo que se dejó de mantener

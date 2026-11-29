@@ -86,7 +86,7 @@ impl Studio {
             if Cutouts::tripped(&request) {
                 if self.tripped_strokes.insert(dir) {
                     log::warn!(
-                        "cutout: skipped Remove background on a file: Nexos Estudio closed while analysing it last time, and would again"
+                        "cutout: skipped Remove background on a file: Nexos Estudio Edit closed while analysing it last time, and would again"
                     );
                     self.notify(&t("studio.removeBackgroundSkipped"), true);
                 }
@@ -184,7 +184,7 @@ impl Studio {
                     // would close the app on every open.
                     if self.tripped_strokes.insert(dir) {
                         log::warn!(
-                            "stabilize: skipped a file: Nexos Estudio closed while measuring it last time, and would again"
+                            "stabilize: skipped a file: Nexos Estudio Edit closed while measuring it last time, and would again"
                         );
                         self.notify(&t("studio.stabilizeSkipped"), true);
                     }

@@ -149,7 +149,7 @@ impl Memory {
             .iter()
             .map(|heap| {
                 format!(
-                    "{head} · {}, {} · size {} · budget {} · Nexos Estudio uses {}",
+                    "{head} · {}, {} · size {} · budget {} · Nexos Estudio Edit uses {}",
                     heap.name,
                     heap.kind.words(),
                     figure(heap.size),

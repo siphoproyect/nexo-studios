@@ -239,7 +239,7 @@ jobs:
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' src/Cargo.toml | head -1)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Building Nexos Estudio $version for ${{ matrix.target }}"
+          echo "Building Nexos Estudio Edit $version for ${{ matrix.target }}"
 
       # ── Linux ──────────────────────────────────────────────────────────
       # Slint's Skia renderer links fontconfig and freetype; cpal links
@@ -565,7 +565,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
-          app="Nexos Estudio.app"
+          app="Nexos Estudio Edit.app"
           rm -rf "$app"
           mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$app/Contents/Frameworks"
           cp "src/target/${{ matrix.target }}/app/nexosestudio" "$app/Contents/MacOS/nexosestudio"
@@ -590,8 +590,8 @@ jobs:
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
-            <key>CFBundleName</key><string>Nexos Estudio</string>
-            <key>CFBundleDisplayName</key><string>Nexos Estudio</string>
+            <key>CFBundleName</key><string>Nexos Estudio Edit</string>
+            <key>CFBundleDisplayName</key><string>Nexos Estudio Edit</string>
             <key>CFBundleIdentifier</key><string>cl.nexosestudio.app</string>
             <key>CFBundleVersion</key><string>${VERSION}</string>
             <key>CFBundleShortVersionString</key><string>${VERSION}</string>
@@ -603,7 +603,7 @@ jobs:
             <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
             <key>LSApplicationCategoryType</key><string>public.app-category.video</string>
             <key>NSHumanReadableCopyright</key><string>AGPL-3.0-or-later. See THIRD_PARTY_NOTICES.md.</string>
-            <key>NSMicrophoneUsageDescription</key><string>Nexos Estudio records voiceovers from your microphone.</string>
+            <key>NSMicrophoneUsageDescription</key><string>Nexos Estudio Edit records voiceovers from your microphone.</string>
           </dict>
           </plist>
           PLIST
@@ -661,7 +661,7 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
-          app="Nexos Estudio.app"
+          app="Nexos Estudio Edit.app"
           dmg="NexosEstudio-${VERSION}-macos-${{ matrix.arch }}.dmg"
           if [ -n "${CERT_P12}" ] && [ -n "${IDENTITY}" ]; then
             keychain=$RUNNER_TEMP/signing.keychain-db
@@ -695,7 +695,7 @@ jobs:
           # "Resource busy" - Spotlight or XProtect still on the folder - and
           # that failed a whole bundle run. Tried again, a few seconds apart.
           for attempt in 1 2 3 4 5; do
-            if hdiutil create -volname "Nexos Estudio" -srcfolder "$app" -ov -format UDZO "$dmg"; then
+            if hdiutil create -volname "Nexos Estudio Edit" -srcfolder "$app" -ov -format UDZO "$dmg"; then
               break
             fi
             if [ "$attempt" = 5 ]; then
@@ -720,7 +720,7 @@ jobs:
       - name: Smoke test (macOS)
         if: matrix.platform == 'macos'
         timeout-minutes: 10
-        run: scripts/ci/smoke-macos.sh "Nexos Estudio.app"
+        run: scripts/ci/smoke-macos.sh "Nexos Estudio Edit.app"
 
       # ── Package: Linux ─────────────────────────────────────────────────
       # The binary, the FFmpeg runtime libraries it loads from lib/ beside
@@ -761,7 +761,7 @@ jobs:
           cat > "stage/$name/nexosestudio.desktop" <<DESKTOP
           [Desktop Entry]
           Type=Application
-          Name=Nexos Estudio
+          Name=Nexos Estudio Edit
           Comment=Video editor
           Exec=nexosestudio
           Icon=nexosestudio
@@ -1063,7 +1063,7 @@ jobs:
             Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne "Valid" }
           foreach ($file in $unsigned) {
             & $signtool.FullName sign /sha1 $cert.Thumbprint /s My /fd SHA256 `
-              /tr http://timestamp.digicert.com /td SHA256 /d "Nexos Estudio" $file.FullName
+              /tr http://timestamp.digicert.com /td SHA256 /d "Nexos Estudio Edit" $file.FullName
             if ($LASTEXITCODE -ne 0) { throw "signtool failed on $($file.Name)" }
           }
           Write-Host "Signed $(@($unsigned).Count) files."
@@ -1134,7 +1134,7 @@ jobs:
           function Sign($file) {
             if (-not $env:SIGNING_THUMBPRINT) { return }
             & $env:SIGNTOOL sign /sha1 $env:SIGNING_THUMBPRINT /s My /fd SHA256 `
-              /tr http://timestamp.digicert.com /td SHA256 /d "Nexos Estudio" $file
+              /tr http://timestamp.digicert.com /td SHA256 /d "Nexos Estudio Edit" $file
             if ($LASTEXITCODE -ne 0) { throw "signtool failed on $file" }
           }
           # The installer, from that folder: Inno Setup, which the x64

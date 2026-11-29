@@ -1,4 +1,4 @@
-# Nexos Estudio headless en el servidor de la casa.
+# Nexos Estudio Edit headless en el servidor de la casa.
 #
 #   docker compose -f deploy/docker-compose.yml up -d --build
 #

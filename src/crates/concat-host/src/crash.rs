@@ -544,7 +544,7 @@ mod tests {
     #[test]
     fn a_module_is_named_without_its_folder() {
         assert_eq!(
-            file_name(r"C:\Program Files\Nexos Estudio\onnxruntime.dll"),
+            file_name(r"C:\Program Files\Nexos Estudio Edit\onnxruntime.dll"),
             "onnxruntime.dll"
         );
         assert_eq!(

@@ -38,7 +38,7 @@ pub unsafe extern "system" fn Java_cl_nexosestudio_app_NexosNative_init(
             let global = functions.NewGlobalRef.expect("NewGlobalRef")(env, context);
             ndk_context::initialize_android_context(vm.cast(), global.cast());
         }
-        log::info!("Nexos Estudio {} starting", env!("CARGO_PKG_VERSION"));
+        log::info!("Nexos Estudio Edit {} starting", env!("CARGO_PKG_VERSION"));
     });
 }
 

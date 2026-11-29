@@ -96,12 +96,12 @@ fn install(
     }
     match &opened.file {
         Some(path) => log::info!(
-            "log: {} · Nexos Estudio at {}",
+            "log: {} · Nexos Estudio Edit at {}",
             path.display(),
             level_name(concat_log::level())
         ),
         None => log::info!(
-            "log: no file this run · Nexos Estudio at {}",
+            "log: no file this run · Nexos Estudio Edit at {}",
             level_name(concat_log::level())
         ),
     }

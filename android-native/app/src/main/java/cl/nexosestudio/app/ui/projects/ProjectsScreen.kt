@@ -252,7 +252,7 @@ fun ProjectsScreen(
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Nexos Estudio", style = ConcatType.display, color = ConcatColors.fg, modifier = Modifier.weight(1f))
+                    Text("Nexos Estudio Edit", style = ConcatType.display, color = ConcatColors.fg, modifier = Modifier.weight(1f))
                     IconAction(ConcatIcons.Settings, "Settings", onSettings)
                 }
                 if (ui.fake) {

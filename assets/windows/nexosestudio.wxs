@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Nexos Estudio's Windows Installer package, the .msi beside the Inno Setup .exe.
+  Nexos Estudio Edit's Windows Installer package, the .msi beside the Inno Setup .exe.
 
   Built by build-app.yml with WiX from the staged folder the .exe is made
   of, so the two installers ship the same files. The .exe is the
@@ -8,9 +8,9 @@
   Group Policy, Intune, winget - and it installs for the machine, into
   Program Files, with a Start menu entry and a clean uninstall. Handed in:
 
-    wix build -arch x64 -d Version=0.2.13 -d Root=C:\...\Nexos Estudio
-              -d Stage=C:\...\stage\Nexos Estudio-0.2.13-windows-x86_64
-              -o stage\Nexos Estudio-0.2.13-windows-x86_64.msi assets\windows\concat.wxs
+    wix build -arch x64 -d Version=0.2.13 -d Root=C:\...\Nexos Estudio Edit
+              -d Stage=C:\...\stage\Nexos Estudio Edit-0.2.13-windows-x86_64
+              -o stage\Nexos Estudio Edit-0.2.13-windows-x86_64.msi assets\windows\concat.wxs
 
   Root is the repository: WiX resolves a source path against where it is
   run from, not against this file.
@@ -18,27 +18,27 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <!-- One upgrade code for the life of the product, so a newer .msi
        replaces an older one rather than sitting beside it. -->
-  <Package Name="Nexos Estudio"
-           Manufacturer="Nexos Estudio contributors"
+  <Package Name="Nexos Estudio Edit"
+           Manufacturer="Nexos Estudio Edit contributors"
            Version="$(var.Version)"
            UpgradeCode="6C4D5D8E-9B2A-4F3B-8E1C-5A7D2B9F0C11"
            Scope="perMachine"
            Language="1033">
-    <MajorUpgrade DowngradeErrorMessage="A newer version of Nexos Estudio is already installed." />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Nexos Estudio Edit is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
     <Icon Id="concat.ico" SourceFile="$(var.Root)\assets\icons\concat.ico" />
     <Property Id="ARPPRODUCTICON" Value="concat.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/jub0t/Nexos Estudio" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/jub0t/Nexos Estudio Edit" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="Nexos Estudio" />
+      <Directory Id="INSTALLFOLDER" Name="Nexos Estudio Edit" />
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder">
-      <Directory Id="ShortcutFolder" Name="Nexos Estudio" />
+      <Directory Id="ShortcutFolder" Name="Nexos Estudio Edit" />
     </StandardDirectory>
 
-    <Feature Id="Main" Title="Nexos Estudio" Level="1">
+    <Feature Id="Main" Title="Nexos Estudio Edit" Level="1">
       <ComponentGroupRef Id="Program" />
       <ComponentRef Id="StartMenu" />
     </Feature>
@@ -50,7 +50,7 @@
 
     <Component Id="StartMenu" Directory="ShortcutFolder" Guid="2F0B7C51-6E4D-4A1B-9C3E-8D5F1A2B3C44">
       <Shortcut Id="StartMenuShortcut"
-                Name="Nexos Estudio"
+                Name="Nexos Estudio Edit"
                 Description="Video editor"
                 Target="[INSTALLFOLDER]nexosestudio.exe"
                 WorkingDirectory="INSTALLFOLDER"
@@ -59,14 +59,14 @@
            squares: it turns off Settings > General > Draw on the GPU,
            which that window hides. -->
       <Shortcut Id="SafeGraphicsShortcut"
-                Name="Nexos Estudio (safe graphics)"
-                Description="Nexos Estudio, drawn in software"
+                Name="Nexos Estudio Edit (safe graphics)"
+                Description="Nexos Estudio Edit, drawn in software"
                 Target="[INSTALLFOLDER]nexosestudio.exe"
                 Arguments="--software"
                 WorkingDirectory="INSTALLFOLDER"
                 Icon="concat.ico" />
       <RemoveFolder Id="RemoveShortcutFolder" On="uninstall" />
-      <RegistryValue Root="HKCU" Key="Software\Nexos Estudio" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+      <RegistryValue Root="HKCU" Key="Software\Nexos Estudio Edit" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
     </Component>
   </Package>
 </Wix>

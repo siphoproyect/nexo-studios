@@ -1,12 +1,12 @@
-; Nexos Estudio's Windows installer.
+; Nexos Estudio Edit's Windows installer.
 ;
 ; Built by build-app.yml with Inno Setup from the staged folder the .msi
 ; is also made of, so the two ship the same files; this is the one a
-; person double-clicks, and it puts Nexos Estudio in the Start menu and can take
+; person double-clicks, and it puts Nexos Estudio Edit in the Start menu and can take
 ; it out again. Everything it needs is handed in on the command line:
 ;
 ;   iscc /DVersion=0.2.13 /DArch=x64compatible /DSuffix=x86_64 ^
-;        /DStage=C:\...\stage\Nexos Estudio-0.2.13-windows-x86_64 /DOut=C:\...\stage ^
+;        /DStage=C:\...\stage\Nexos Estudio Edit-0.2.13-windows-x86_64 /DOut=C:\...\stage ^
 ;        assets\windows\concat.iss
 ;
 ; Arch is Inno's own word for the machine: x64compatible for the x86_64
@@ -33,22 +33,22 @@
 ; One id for the life of the product, so an install over an older one is
 ; an upgrade and not a second copy.
 AppId={{7B1E5C3A-3B9E-4F0B-9C6D-2F1D0C0A0C47}
-AppName=Nexos Estudio
+AppName=Nexos Estudio Edit
 AppVersion={#Version}
-AppVerName=Nexos Estudio {#Version}
-AppPublisher=Nexos Estudio
+AppVerName=Nexos Estudio Edit {#Version}
+AppPublisher=Nexos Estudio Edit
 AppPublisherURL=https://nexosestudio.cl
 AppSupportURL=https://github.com/siphoproyect/nexos-estudio/issues
 AppUpdatesURL=https://github.com/siphoproyect/nexos-estudio/releases
-DefaultDirName={autopf}\Nexos Estudio
-DefaultGroupName=Nexos Estudio
+DefaultDirName={autopf}\Nexos Estudio Edit
+DefaultGroupName=Nexos Estudio Edit
 DisableProgramGroupPage=yes
 LicenseFile=..\..\LICENSE
 OutputDir={#Out}
 OutputBaseFilename=NexosEstudio-{#Version}-windows-{#Suffix}-setup
 SetupIconFile=..\icons\nexosestudio.ico
 UninstallDisplayIcon={app}\nexosestudio.ico
-UninstallDisplayName=Nexos Estudio
+UninstallDisplayName=Nexos Estudio Edit
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -109,11 +109,11 @@ Source: "{#Stage}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs crea
 Source: "..\icons\concat.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Nexos Estudio"; Filename: "{app}\nexosestudio.exe"; IconFilename: "{app}\nexosestudio.ico"
+Name: "{autoprograms}\Nexos Estudio Edit"; Filename: "{app}\nexosestudio.exe"; IconFilename: "{app}\nexosestudio.ico"
 ; The way in when a graphics driver draws the window as coloured squares:
 ; it turns off Settings > General > Draw on the GPU, which that window hides.
-Name: "{autoprograms}\Nexos Estudio (safe graphics)"; Filename: "{app}\nexosestudio.exe"; Parameters: "--software"; IconFilename: "{app}\nexosestudio.ico"
-Name: "{autodesktop}\Nexos Estudio"; Filename: "{app}\nexosestudio.exe"; IconFilename: "{app}\nexosestudio.ico"; Tasks: desktopicon
+Name: "{autoprograms}\Nexos Estudio Edit (safe graphics)"; Filename: "{app}\nexosestudio.exe"; Parameters: "--software"; IconFilename: "{app}\nexosestudio.ico"
+Name: "{autodesktop}\Nexos Estudio Edit"; Filename: "{app}\nexosestudio.exe"; IconFilename: "{app}\nexosestudio.ico"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\nexosestudio.exe"; Description: "{cm:LaunchProgram,Nexos Estudio}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\nexosestudio.exe"; Description: "{cm:LaunchProgram,Nexos Estudio Edit}"; Flags: nowait postinstall skipifsilent

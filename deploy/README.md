@@ -1,4 +1,4 @@
-# Nexos Estudio en el servidor
+# Nexos Estudio Edit en el servidor
 
 Deja el motor corriendo sin ventana, para que un agente de IA edite y exporte
 video solo.

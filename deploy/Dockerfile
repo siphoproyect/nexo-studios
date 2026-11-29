@@ -1,4 +1,4 @@
-# Nexos Estudio en modo headless, para que los agentes editen video en el servidor.
+# Nexos Estudio Edit en modo headless, para que los agentes editen video en el servidor.
 #
 # Instala el .deb que genera el CI de este mismo repositorio. No compila nada,
 # así que levanta en minutos y no necesita Rust ni 16 GB de RAM.

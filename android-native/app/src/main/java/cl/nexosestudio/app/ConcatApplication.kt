@@ -33,11 +33,11 @@ class ConcatApplication : Application() {
     val media: MediaCache by lazy { MediaCache(api, scope) }
 
     /**
-     * Where new projects are made: "Nexos Estudio" in the app's folder on shared
+     * Where new projects are made: "Nexos Estudio Edit" in the app's folder on shared
      * storage, which the phone's file manager shows, as the Slint app made
      * them; the private files folder on a phone without one.
      */
-    val projectsDir: File get() = File(getExternalFilesDir(null) ?: filesDir, "Nexos Estudio").apply { mkdirs() }
+    val projectsDir: File get() = File(getExternalFilesDir(null) ?: filesDir, "Nexos Estudio Edit").apply { mkdirs() }
 
     /** Where picked files are copied: the engine reads paths, not content URIs. */
     val mediaDir: File get() = File(filesDir, "media").apply { mkdirs() }

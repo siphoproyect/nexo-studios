@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/brand/nexosestudio-mark.png" alt="Nexos Estudio" width="110" />
+  <img src="assets/brand/nexosestudio-mark.png" alt="Nexos Estudio Edit" width="110" />
 </p>
 
-<h1 align="center">Nexos Estudio</h1>
+<h1 align="center">Nexos Estudio Edit</h1>
 <h3 align="center">Editor de video libre, local y sin marca de agua.</h3>
 
 <p align="center">
@@ -14,7 +14,7 @@
 
 ## Qué es
 
-Nexos Estudio es un editor de video para macOS, Windows, Linux y Android. Corta,
+Nexos Estudio Edit es un editor de video para macOS, Windows, Linux y Android. Corta,
 rotula, subtitula solo, aísla voces, quita fondos y exporta en 4K. Todo ocurre en
 tu máquina: no sube nada, no pide cuenta, no pone marca de agua y funciona sin
 internet una vez bajados los modelos.
@@ -35,23 +35,23 @@ Los instaladores de cada plataforma están en
 [Releases](https://github.com/siphoproyect/nexos-estudio/releases).
 
 - **Windows** · `NexosEstudio-*-windows-x86_64-setup.exe`. Si SmartScreen lo frena: *Más información* › *Ejecutar de todas formas*.
-- **macOS** · `NexosEstudio-*-macos-arm64.dmg` (Apple Silicon) o `-x86_64.dmg` (Intel). Si macOS se niega a abrirlo: `xattr -dr com.apple.quarantine "/Applications/Nexos Estudio.app"`.
+- **macOS** · `NexosEstudio-*-macos-arm64.dmg` (Apple Silicon) o `-x86_64.dmg` (Intel). Si macOS se niega a abrirlo: `xattr -dr com.apple.quarantine "/Applications/Nexos Estudio Edit.app"`.
 - **Linux** · `.deb`, `.rpm`, `.AppImage` y paquete de Arch.
 
 ## Para agentes de IA (MCP)
 
-Nexos Estudio trae un servidor [MCP](https://modelcontextprotocol.io) dentro de la
+Nexos Estudio Edit trae un servidor [MCP](https://modelcontextprotocol.io) dentro de la
 app. Apunta tu cliente al binario con el argumento `--mcp` y el agente puede crear
 proyectos, importar material, cortar, rotular, subtitular, aplicar efectos y
 exportar. Los detalles están en [`docs/MCP.md`](docs/MCP.md).
 
 ```sh
-claude mcp add nexosestudio -- "/Applications/Nexos Estudio.app/Contents/MacOS/nexosestudio" --mcp
+claude mcp add nexosestudio -- "/Applications/Nexos Estudio Edit.app/Contents/MacOS/nexosestudio" --mcp
 ```
 
 ## Origen y licencia
 
-**Nexos Estudio es un fork de [Concat](https://github.com/jub0t/Concat)**, el editor
+**Nexos Estudio Edit es un fork de [Concat](https://github.com/jub0t/Concat)**, el editor
 de video libre creado por **Jareer Abdullah** ([@jub0t](https://github.com/jub0t)).
 Casi todo el mérito del código es suyo. Este fork cambia el nombre, el ícono, el
 identificador de la aplicación y el canal de actualizaciones; lo demás viene de
@@ -61,7 +61,7 @@ El nombre y el logo de Concat **no** se usan aquí: su política de marca pide q
 build modificado lleve nombre e ícono propios, y eso es exactamente lo que hace
 este repositorio.
 
-Nexos Estudio se distribuye bajo la **GNU Affero General Public License, versión 3 o
+Nexos Estudio Edit se distribuye bajo la **GNU Affero General Public License, versión 3 o
 posterior** ([`LICENSE`](LICENSE)), igual que Concat. En concreto, eso significa:
 
 - Puedes usarlo, estudiarlo, modificarlo, redistribuirlo y **cobrarlo**.

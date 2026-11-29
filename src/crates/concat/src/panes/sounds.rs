@@ -82,7 +82,7 @@ pub enum SoundsMsg {
     /// Whether a library is showing the page, so a drop of sound files on
     /// the window goes into the library rather than the bin.
     Shown(bool),
-    /// "Load Nexos Estudio sounds", or Refresh: the manifest fetched.
+    /// "Load Nexos Estudio Edit sounds", or Refresh: the manifest fetched.
     LoadConcat,
     /// The manifest's worker is done: the list, none yet, or why not.
     ConcatLoaded(Result<Option<Catalogue>, String>),
@@ -170,7 +170,7 @@ impl SoundsPane {
                 Ok(None) => self.concat = ConcatState::Soon,
                 Err(error) => {
                     log::warn!(
-                        "network: wanted Nexos Estudio's sound list and could not fetch it: {error}; the Audio page shows what it had, or says it is offline"
+                        "network: wanted Nexos Estudio Edit's sound list and could not fetch it: {error}; the Audio page shows what it had, or says it is offline"
                     );
                     // A list already on screen stays: the refresh failed,
                     // not the shelf.
