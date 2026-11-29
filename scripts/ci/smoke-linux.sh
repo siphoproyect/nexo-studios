@@ -138,9 +138,9 @@ container() {
   say "in a clean $image"
   docker run --rm \
     -v "$here/smoke-linux.sh:/ci/smoke-linux.sh:ro" \
-    -v "$deb:/pkg/concat.deb:ro" \
-    -v "$appimage:/pkg/concat.AppImage:ro" \
-    "$image" bash /ci/smoke-linux.sh --inside /pkg/concat.deb /pkg/concat.AppImage
+    -v "$deb:/pkg/nexosestudio.deb:ro" \
+    -v "$appimage:/pkg/nexosestudio.AppImage:ro" \
+    "$image" bash /ci/smoke-linux.sh --inside /pkg/nexosestudio.deb /pkg/nexosestudio.AppImage
 }
 
 # Inside the container. Xvfb and Mesa's software drivers stand in for
@@ -156,10 +156,10 @@ inside() {
     "$deb" xvfb xauth libgl1-mesa-dri mesa-vulkan-drivers fonts-dejavu-core > /dev/null
 
   say "nexosestudio --version (the package)"
-  HOME=$(fresh_home) expect_ok "nexosestudio --version from the .deb" 60 concat --version
+  HOME=$(fresh_home) expect_ok "nexosestudio --version from the .deb" 60 nexosestudio --version
   say "nexosestudio --smoke (the package)"
   HOME=$(fresh_home) expect_ok "nexosestudio --smoke from the .deb" 180 \
-    xvfb-run -a -s "-screen 0 1920x1080x24" concat --smoke
+    xvfb-run -a -s "-screen 0 1920x1080x24" nexosestudio --smoke
 
   # No FUSE in a container: the AppImage unpacks itself and runs.
   export APPIMAGE_EXTRACT_AND_RUN=1
