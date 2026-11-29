@@ -17,9 +17,9 @@ platform: linux
 version: ${VERSION}
 section: video
 priority: optional
-maintainer: Nexos Estudio <soporte@sipho.cl>
+maintainer: Nexos Estudio <soporte@nexosestudio.cl>
 vendor: Nexos Estudio
-homepage: https://github.com/siphoproyect/nexos-estudio
+homepage: https://nexosestudio.cl
 license: AGPL-3.0-or-later
 description: |
   Free and open source video editor.

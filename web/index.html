@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexos Estudio — Editor de video libre, local y sin marca de agua</title>
+<meta name="description" content="Editor de video gratis para Mac, Windows y Linux. Sin marca de agua, sin cuenta, sin suscripción. Subtítulos automáticos y efectos con IA, todo en tu computador.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Nexos Estudio">
+<meta property="og:description" content="Editor de video libre, local y sin marca de agua.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexosestudio.cl">
+<style>
+  :root{
+    --fondo:#070B14; --fondo2:#0D1526; --panel:#111B2E; --borde:#1E2B45;
+    --texto:#E8EDF7; --suave:#93A3BE; --acento:#2BD9C4; --acento2:#0568FD;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(1200px 700px at 50% -200px,#15294A 0%,var(--fondo) 60%);
+    color:var(--texto);
+    font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh;
+  }
+  .envoltura{max-width:var(--max);margin:0 auto;padding:0 24px}
+  header{padding:28px 0;display:flex;align-items:center;gap:12px}
+  header img{width:38px;height:38px}
+  header b{font-size:1.05rem;letter-spacing:-.01em}
+  header nav{margin-left:auto;display:flex;gap:22px}
+  header nav a{color:var(--suave);text-decoration:none;font-size:.92rem}
+  header nav a:hover{color:var(--texto)}
+
+  .heroe{text-align:center;padding:60px 0 24px}
+  .heroe h1{
+    font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.1;letter-spacing:-.03em;
+    background:linear-gradient(135deg,#fff 30%,var(--acento));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .heroe p.bajada{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--suave);max-width:620px;margin:20px auto 0}
+  .insignias{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .insignia{
+    border:1px solid var(--borde);background:#0E1726;border-radius:999px;
+    padding:7px 15px;font-size:.84rem;color:var(--suave)
+  }
+
+  .descarga{margin:44px auto 0;max-width:620px}
+  .principal{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    background:linear-gradient(135deg,var(--acento),var(--acento2));
+    color:#04121C;font-weight:700;font-size:1.1rem;text-decoration:none;
+    padding:18px 28px;border-radius:14px;transition:transform .12s,box-shadow .12s;
+    box-shadow:0 10px 30px -8px rgba(5,104,253,.6)
+  }
+  .principal:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(5,104,253,.75)}
+  .principal small{display:block;font-weight:500;font-size:.78rem;opacity:.75;margin-top:2px}
+  .otras{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .otras a{color:var(--suave);font-size:.89rem;text-decoration:none;border-bottom:1px dashed #2A3B5C;padding-bottom:1px}
+  .otras a:hover{color:var(--acento)}
+  .version{text-align:center;color:#6A7B99;font-size:.82rem;margin-top:14px}
+
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:16px;margin:80px 0 0}
+  .tarjeta{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:22px}
+  .tarjeta h3{font-size:1rem;margin-bottom:7px;letter-spacing:-.01em}
+  .tarjeta p{color:var(--suave);font-size:.92rem}
+
+  section.bloque{margin-top:84px}
+  section.bloque h2{font-size:1.6rem;letter-spacing:-.02em;margin-bottom:10px}
+  section.bloque > p{color:var(--suave);max-width:680px}
+
+  .pasos{counter-reset:p;margin-top:22px;display:grid;gap:12px}
+  .paso{
+    background:var(--panel);border:1px solid var(--borde);border-radius:12px;
+    padding:16px 18px 16px 54px;position:relative;color:var(--suave);font-size:.94rem
+  }
+  .paso::before{
+    counter-increment:p;content:counter(p);
+    position:absolute;left:17px;top:15px;width:24px;height:24px;border-radius:7px;
+    background:linear-gradient(135deg,var(--acento),var(--acento2));color:#04121C;
+    font-weight:700;font-size:.82rem;display:grid;place-items:center
+  }
+  code{
+    background:#060C17;border:1px solid var(--borde);border-radius:7px;
+    padding:3px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:.86rem;color:var(--acento);word-break:break-all
+  }
+
+  footer{margin:96px 0 48px;padding-top:26px;border-top:1px solid var(--borde);color:#6A7B99;font-size:.86rem}
+  footer a{color:var(--suave)}
+  footer p + p{margin-top:9px}
+  @media (max-width:560px){header nav{display:none}}
+</style>
+</head>
+<body>
+<div class="envoltura">
+
+  <header>
+    <img src="logo.svg" alt="">
+    <b>Nexos Estudio</b>
+    <nav>
+      <a href="#instalar">Instalar</a>
+      <a href="#que-trae">Qué trae</a>
+      <a href="https://github.com/siphoproyect/nexos-estudio">Código</a>
+    </nav>
+  </header>
+
+  <div class="heroe">
+    <h1>Edita video sin pagar,<br>sin cuenta y sin marca de agua</h1>
+    <p class="bajada">
+      Un editor completo que corre entero en tu computador. La inteligencia
+      artificial también: subtítulos, voces y recorte de fondo funcionan sin
+      internet y sin mandar tus videos a ningún servidor.
+    </p>
+    <div class="insignias">
+      <span class="insignia">Sin marca de agua</span>
+      <span class="insignia">Sin cuenta</span>
+      <span class="insignia">Sin suscripción</span>
+      <span class="insignia">Código abierto</span>
+    </div>
+
+    <div class="descarga">
+      <a class="principal" id="principal" href="https://github.com/siphoproyect/nexos-estudio/releases/latest">
+        <span>
+          Descargar
+          <small id="detalle">buscando la última versión…</small>
+        </span>
+      </a>
+      <div class="otras" id="otras"></div>
+      <p class="version" id="version"></p>
+    </div>
+  </div>
+
+  <div class="rejilla">
+    <div class="tarjeta">
+      <h3>Subtítulos automáticos</h3>
+      <p>Transcribe lo que se habla en el idioma que sea y deja los subtítulos listos para editar.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Voz y audio</h3>
+      <p>Aísla la voz del ruido de fondo, genera narración y clona voces, todo local.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Quitar fondo</h3>
+      <p>Recorta personas sin pantalla verde, con chroma y máscaras por keyframes cuando lo necesites.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Más de 100 efectos</h3>
+      <p>Filtros, transiciones, rampas de velocidad, multipista y varias líneas de tiempo a la vez.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Exporta en 4K</h3>
+      <p>H.264, HEVC y AV1 hasta 4K 60, usando el codificador de tu propio equipo.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Lo maneja una IA</h3>
+      <p>Trae un servidor MCP incorporado: un agente puede cortar, rotular y exportar por ti.</p>
+    </div>
+  </div>
+
+  <section class="bloque" id="instalar">
+    <h2>Instalarlo</h2>
+    <p>Sin instaladores raros ni registro. Bajas, arrastras y abres.</p>
+    <div class="pasos">
+      <div class="paso">Baja el archivo que te corresponde con el botón de arriba.</div>
+      <div class="paso">
+        <b>En Mac:</b> abre el <code>.dmg</code> y arrastra Nexos Estudio a Aplicaciones.
+        <b>En Windows:</b> ejecuta el <code>.exe</code>; si aparece SmartScreen, elige
+        <em>Más información</em> y luego <em>Ejecutar de todas formas</em>.
+      </div>
+      <div class="paso">
+        Solo en Mac, la primera vez el sistema puede negarse porque la app no está
+        firmada con un certificado de pago. Se arregla pegando esto en la Terminal:<br>
+        <code>xattr -dr com.apple.quarantine "/Applications/Nexos Estudio.app"</code>
+      </div>
+      <div class="paso">Ábrelo. La primera vez baja los modelos de IA; después funciona sin internet.</div>
+    </div>
+  </section>
+
+  <section class="bloque" id="que-trae">
+    <h2>De dónde viene</h2>
+    <p>
+      Nexos Estudio es una versión propia de
+      <a href="https://github.com/jub0t/Concat" style="color:var(--acento)">Concat</a>,
+      el editor de video libre creado por Jareer Abdullah, y se publica bajo la misma
+      licencia AGPL-3.0. El mérito del motor y la interfaz es suyo; nosotros mantenemos
+      esta versión al día, la empaquetamos y respondemos por ella.
+      El código completo está
+      <a href="https://github.com/siphoproyect/nexos-estudio" style="color:var(--acento)">publicado</a>,
+      como exige la licencia: puedes leerlo, modificarlo y repartirlo.
+    </p>
+  </section>
+
+  <footer>
+    <p>Nexos Estudio — un proyecto de Multiservicios · <a href="mailto:soporte@nexosestudio.cl">soporte@nexosestudio.cl</a></p>
+    <p>
+      Programa libre bajo <a href="https://github.com/siphoproyect/nexos-estudio/blob/main/LICENSE">AGPL-3.0-or-later</a>.
+      Obra derivada de <a href="https://github.com/jub0t/Concat">Concat</a>, © Jareer Abdullah.
+      «Concat» y su logotipo son marcas de su autor y no se usan aquí.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var REPO = "siphoproyect/nexos-estudio";
+  var principal = document.getElementById("principal");
+  var detalle   = document.getElementById("detalle");
+  var otras     = document.getElementById("otras");
+  var versionEl = document.getElementById("version");
+
+  // Qué sistema tiene el visitante, con lo que el navegador quiera contar.
+  function detectar() {
+    var ua = navigator.userAgent;
+    var p  = (navigator.platform || "") + " " + ua;
+    if (/Android/i.test(ua)) return { so: "android", etiqueta: "Android" };
+    if (/iPhone|iPad|iPod/i.test(ua)) return { so: "ios", etiqueta: "iOS" };
+    if (/Win/i.test(p)) return { so: "windows", arq: "x86_64", etiqueta: "Windows" };
+    if (/Linux/i.test(p)) {
+      var arm = /aarch64|arm64/i.test(p);
+      return { so: "linux", arq: arm ? "aarch64" : "x86_64", etiqueta: "Linux" };
+    }
+    if (/Mac/i.test(p)) {
+      // Safari y Chrome mienten en Apple Silicon: se delata por el renderer de WebGL.
+      var apple = false;
+      try {
+        var gl = document.createElement("canvas").getContext("webgl");
+        var dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+        var r = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
+        apple = /Apple\s*M\d/i.test(r);
+      } catch (e) {}
+      return apple
+        ? { so: "macos", arq: "arm64",  etiqueta: "macOS (Apple Silicon)" }
+        : { so: "macos", arq: "x86_64", etiqueta: "macOS (Intel)" };
+    }
+    return { so: null, etiqueta: "tu sistema" };
+  }
+
+  function bonito(nombre) {
+    if (/macos-arm64/.test(nombre))   return "macOS · Apple Silicon";
+    if (/macos-x86_64/.test(nombre))  return "macOS · Intel";
+    if (/windows.*setup\.exe$/.test(nombre)) return "Windows · instalador";
+    if (/\.msi$/.test(nombre))        return "Windows · MSI";
+    if (/\.deb$/.test(nombre))        return "Linux · .deb";
+    if (/\.rpm$/.test(nombre))        return "Linux · .rpm";
+    if (/\.AppImage$/.test(nombre))   return "Linux · AppImage";
+    if (/\.apk$/.test(nombre))        return "Android · APK";
+    if (/pkg\.tar\.zst$/.test(nombre))return "Arch Linux";
+    return nombre;
+  }
+
+  function calza(nombre, yo) {
+    if (!yo.so) return false;
+    if (yo.so === "macos")   return nombre.indexOf("macos-" + yo.arq) >= 0;
+    if (yo.so === "windows") return /windows.*setup\.exe$/.test(nombre);
+    if (yo.so === "linux")   return nombre.indexOf("linux-" + yo.arq) >= 0 && /\.deb$/.test(nombre);
+    if (yo.so === "android") return /\.apk$/.test(nombre);
+    return false;
+  }
+
+  var yo = detectar();
+
+  fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      var assets = (d.assets || []).filter(function (a) {
+        return !/\.(txt|sha256|json|sig)$/i.test(a.name);
+      });
+      if (!assets.length) throw new Error("sin archivos");
+
+      var mio = assets.filter(function (a) { return calza(a.name, yo); })[0];
+
+      if (mio) {
+        principal.href = mio.browser_download_url;
+        detalle.textContent = yo.etiqueta + " · " + (mio.size / 1048576).toFixed(0) + " MB";
+      } else {
+        detalle.textContent = "elige tu sistema abajo";
+      }
+
+      assets.forEach(function (a) {
+        if (mio && a.name === mio.name) return;
+        var el = document.createElement("a");
+        el.href = a.browser_download_url;
+        el.textContent = bonito(a.name);
+        otras.appendChild(el);
+      });
+
+      versionEl.textContent = "Versión " + (d.tag_name || "").replace(/^v/, "") +
+        " · publicada el " + new Date(d.published_at).toLocaleDateString("es-CL");
+    })
+    .catch(function () {
+      detalle.textContent = "ver todas las versiones";
+      versionEl.textContent = "No se pudo consultar la lista de versiones.";
+    });
+})();
+</script>
+</body>
+</html>
