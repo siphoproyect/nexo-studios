@@ -64,7 +64,7 @@ host() {
   if [ "${1:-}" = "--sde" ]; then sde=$2; shift 2; fi
   [ $# -eq 1 ] || { echo "usage: $0 [--sde SDE64] DIR" >&2; exit 2; }
   dir=$(cd "$1" && pwd)
-  local bin="$dir/concat"
+  local bin="$dir/nexosestudio"
   [ -x "$bin" ] || fail "$bin is not there"
 
   # The build's own environment points at the FFmpeg it linked; the
@@ -79,10 +79,10 @@ host() {
     fail "the binary does not resolve every library from its own folder"
   fi
 
-  say "concat --version"
-  HOME=$(fresh_home) expect_ok "concat --version" 60 "$bin" --version
+  say "nexosestudio --version"
+  HOME=$(fresh_home) expect_ok "nexosestudio --version" 60 "$bin" --version
 
-  say "concat --smoke"
+  say "nexosestudio --smoke"
   local trace
   trace=$(mktemp)
   local tracer=()
@@ -91,14 +91,14 @@ host() {
   else
     echo "no strace: the start-up is run but its file opens are not checked"
   fi
-  HOME=$(fresh_home) expect_ok "concat --smoke" 180 \
+  HOME=$(fresh_home) expect_ok "nexosestudio --smoke" 180 \
     xvfb-run -a -s "-screen 0 1920x1080x24" "${tracer[@]}" "$bin" --smoke
   if [ ${#tracer[@]} -gt 0 ]; then
     local cuda
     cuda=$(grep -E 'lib(cuda|nvcuvid|nvidia-encode)\.so' "$trace" || true)
     if [ -n "$cuda" ]; then
       echo "$cuda"
-      fail "concat --smoke tried to load the NVIDIA driver's CUDA or NVENC libraries at start-up"
+      fail "nexosestudio --smoke tried to load the NVIDIA driver's CUDA or NVENC libraries at start-up"
     fi
     echo "no CUDA or NVENC library opened at start-up"
   fi
@@ -106,25 +106,25 @@ host() {
   # The export run's clip: two seconds of picture and sound, from the
   # media fixtures. A launch alone never reaches an export, and an export
   # that could not start shipped twice on phones (#747).
-  say "concat --smoke-export"
+  say "nexosestudio --smoke-export"
   local clip
   clip=$(cd "$here/../../src/crates/concat-media/fixtures" && pwd)/picture-starts-late.mov
-  HOME=$(fresh_home) expect_ok "concat --smoke-export" 300 \
+  HOME=$(fresh_home) expect_ok "nexosestudio --smoke-export" 300 \
     xvfb-run -a -s "-screen 0 1920x1080x24" "$bin" --smoke-export "$clip"
 
   if [ -n "$sde" ]; then
-    say "concat --version on an emulated Ivy Bridge"
+    say "nexosestudio --version on an emulated Ivy Bridge"
     # The emulator stops the program at the first instruction the chip
     # it poses as does not have, and says which.
-    HOME=$(fresh_home) expect_ok "concat --version under SDE -ivb" 600 "$sde" -ivb -- "$bin" --version
+    HOME=$(fresh_home) expect_ok "nexosestudio --version under SDE -ivb" 600 "$sde" -ivb -- "$bin" --version
 
     # whisper's CPU kernels, one module per CPU generation: ggml opens
     # every one to score it against the CPU before it keeps the best, so
     # the Haswell and Ice Lake modules are loaded here too, on a Sandy
     # Bridge - AVX without even F16C, like #318's i7-2600 - which must
     # come out with the sandybridge module and no illegal instruction.
-    say "concat --whisper-cpu on an emulated Sandy Bridge"
-    HOME=$(fresh_home) expect_ok "concat --whisper-cpu under SDE -snb" 600 "$sde" -snb -- "$bin" --whisper-cpu
+    say "nexosestudio --whisper-cpu on an emulated Sandy Bridge"
+    HOME=$(fresh_home) expect_ok "nexosestudio --whisper-cpu under SDE -snb" 600 "$sde" -snb -- "$bin" --whisper-cpu
   fi
 }
 
@@ -155,18 +155,18 @@ inside() {
   apt-get install -y -qq --no-install-recommends \
     "$deb" xvfb xauth libgl1-mesa-dri mesa-vulkan-drivers fonts-dejavu-core > /dev/null
 
-  say "concat --version (the package)"
-  HOME=$(fresh_home) expect_ok "concat --version from the .deb" 60 concat --version
-  say "concat --smoke (the package)"
-  HOME=$(fresh_home) expect_ok "concat --smoke from the .deb" 180 \
+  say "nexosestudio --version (the package)"
+  HOME=$(fresh_home) expect_ok "nexosestudio --version from the .deb" 60 concat --version
+  say "nexosestudio --smoke (the package)"
+  HOME=$(fresh_home) expect_ok "nexosestudio --smoke from the .deb" 180 \
     xvfb-run -a -s "-screen 0 1920x1080x24" concat --smoke
 
   # No FUSE in a container: the AppImage unpacks itself and runs.
   export APPIMAGE_EXTRACT_AND_RUN=1
-  say "concat --version (the AppImage)"
-  HOME=$(fresh_home) expect_ok "concat --version from the AppImage" 120 "$appimage" --version
-  say "concat --smoke (the AppImage)"
-  HOME=$(fresh_home) expect_ok "concat --smoke from the AppImage" 240 \
+  say "nexosestudio --version (the AppImage)"
+  HOME=$(fresh_home) expect_ok "nexosestudio --version from the AppImage" 120 "$appimage" --version
+  say "nexosestudio --smoke (the AppImage)"
+  HOME=$(fresh_home) expect_ok "nexosestudio --smoke from the AppImage" 240 \
     xvfb-run -a -s "-screen 0 1920x1080x24" "$appimage" --smoke
 }
 
