@@ -7,7 +7,7 @@
 ;
 ;   iscc /DVersion=0.2.13 /DArch=x64compatible /DSuffix=x86_64 ^
 ;        /DStage=C:\...\stage\Nexos Estudio Edit-0.2.13-windows-x86_64 /DOut=C:\...\stage ^
-;        assets\windows\concat.iss
+;        assets\windows\nexosestudio.iss
 ;
 ; Arch is Inno's own word for the machine: x64compatible for the x86_64
 ; build (which also installs on ARM PCs, under emulation), arm64 for the
@@ -106,7 +106,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "{#Stage}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\icons\concat.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\icons\nexosestudio.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\Nexos Estudio Edit"; Filename: "{app}\nexosestudio.exe"; IconFilename: "{app}\nexosestudio.ico"

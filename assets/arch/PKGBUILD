@@ -13,15 +13,15 @@ source=()
 stage=${CONCAT_STAGE:?CONCAT_STAGE must point at the staged folder}
 
 package() {
-  install -Dm755 "$stage/concat" "$pkgdir/opt/nexosestudio/concat"
+  install -Dm755 "$stage/nexosestudio" "$pkgdir/opt/nexosestudio/nexosestudio"
   install -d "$pkgdir/opt/nexosestudio/lib"
   cp -a "$stage"/lib/. "$pkgdir/opt/nexosestudio/lib/"
 
   install -d "$pkgdir/usr/bin"
-  printf '#!/bin/sh\nexec /opt/nexosestudio/concat "$@"\n' > "$pkgdir/usr/bin/nexosestudio"
+  printf '#!/bin/sh\nexec /opt/nexosestudio/nexosestudio "$@"\n' > "$pkgdir/usr/bin/nexosestudio"
   chmod 755 "$pkgdir/usr/bin/nexosestudio"
   install -Dm644 "$stage/nexosestudio.desktop" "$pkgdir/usr/share/applications/nexosestudio.desktop"
-  sed -i 's|^Exec=concat|Exec=/opt/nexosestudio/concat %U|' "$pkgdir/usr/share/applications/nexosestudio.desktop"
+  sed -i 's|^Exec=nexosestudio|Exec=/opt/nexosestudio/nexosestudio %U|' "$pkgdir/usr/share/applications/nexosestudio.desktop"
   install -Dm644 "$stage/nexosestudio.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/nexosestudio.png"
 
   install -Dm644 "$stage/LICENSE" "$pkgdir/usr/share/licenses/nexosestudio/LICENSE"
