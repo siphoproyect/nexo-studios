@@ -167,10 +167,18 @@ def parity() -> list[str]:
             for code in sorted(files - built_in)]
     out += [f"BUILT_IN lists {code}, which has no locales/{code}.json"
             for code in sorted(built_in - files)]
-    out += [f"locales/{code}.json has no docs/README.{code}.md"
-            for code in sorted((files | built_in) - readmes)]
-    out += [f"docs/README.{code}.md has no locales/{code}.json"
-            for code in sorted(readmes - files)]
+    # Nexos Estudio no publica el README traducido a cada idioma: el de
+    # upstream venía con su marca, sus patrocinadores y sus insignias, y
+    # retraducir veintiséis páginas de marketing no aporta nada a este fork.
+    # La app sigue hablando los mismos idiomas; lo que se dejó de mantener
+    # son las traducciones del README. Por eso esta pareja sólo se exige
+    # cuando el repositorio efectivamente trae READMEs traducidos: si algún
+    # día se vuelven a escribir, la comprobación empieza a correr sola.
+    if any(DOCS.glob("README.*.md")):
+        out += [f"locales/{code}.json has no docs/README.{code}.md"
+                for code in sorted((files | built_in) - readmes)]
+        out += [f"docs/README.{code}.md has no locales/{code}.json"
+                for code in sorted(readmes - files)]
     return out
 
 

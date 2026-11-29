@@ -474,7 +474,7 @@ impl StartPane {
             return;
         }
         if !projects::is_project(folder) {
-            studio.notify(&tf("start.notNexos EstudioProjectFolder", &[&path]), true);
+            studio.notify(&tf("start.notConcatProjectFolder", &[&path]), true);
             return;
         }
         if let Err(error) = studio.open_project_at(&path) {

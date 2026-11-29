@@ -36,3 +36,17 @@ proyecto más que para decir de dónde viene, que es un uso permitido por su
 política de marca ([`TRADEMARK.md`](TRADEMARK.md)).
 
 «Nexos Estudio» y su logotipo son de SIPHO / Multiservicios.
+
+## Sobre las traducciones
+
+La aplicación sigue hablando los mismos veintisiete idiomas que Concat, y sus
+archivos de traducción se mantienen al día con upstream. Lo que sí cambió es que
+cada texto visible que decía «Concat» ahora dice «Nexos Estudio», en los
+veintisiete idiomas. Las claves internas de esos textos conservan su nombre
+original, porque son identificadores y no se traducen.
+
+Lo que este fork dejó de publicar es el README traducido a cada idioma. El de
+Concat venía con su marca, sus patrocinadores y sus insignias, y retraducir
+veintiséis páginas de marketing no aportaba nada aquí. El generador que los
+produce (`scripts/readme/`) sigue en el repositorio tal como viene de upstream,
+pero no se usa ni se ejecuta en ningún flujo de trabajo.
