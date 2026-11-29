@@ -206,7 +206,7 @@ private fun shareLatestLog(context: Context): Boolean {
     val send = Intent(Intent.ACTION_SEND)
         .setType("text/plain")
         .putExtra(Intent.EXTRA_STREAM, uri)
-        .putExtra(Intent.EXTRA_SUBJECT, "Concat log ${newest.name}")
+        .putExtra(Intent.EXTRA_SUBJECT, "Nexos Estudio log ${newest.name}")
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     // The chooser reads the file too, for its preview; the grant reaches
     // it through the clip.

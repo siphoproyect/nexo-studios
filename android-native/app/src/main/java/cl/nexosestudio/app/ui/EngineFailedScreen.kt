@@ -30,14 +30,14 @@ fun EngineFailedScreen(failure: Throwable) {
             .padding(Spacing.xl),
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        Text("Concat can't start", style = ConcatType.display, color = ConcatColors.fg)
+        Text("Nexos Estudio can't start", style = ConcatType.display, color = ConcatColors.fg)
         Text(
             failure.message ?: failure.javaClass.simpleName,
             style = ConcatType.body,
             color = ConcatColors.fgMuted,
         )
         Text(
-            "Your projects are untouched. Reinstalling Concat usually fixes this; if it doesn't, " +
+            "Your projects are untouched. Reinstalling Nexos Estudio usually fixes this; if it doesn't, " +
                 "please report it at github.com/jub0t/Concat/issues with your phone's model.",
             style = ConcatType.body,
             color = ConcatColors.fgMuted,
