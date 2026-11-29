@@ -45,7 +45,7 @@ folder, and so does CI's `android-native` job. `EngineFactory` loads
 On Windows, set `JAVA_HOME` to Android Studio's `jbr` and point
 `local.properties` at the SDK (`sdk.dir=C:/Users/<you>/AppData/Local/Android/Sdk`).
 
-This is the app that ships as `app.concat.editor`, the Slint app's id, so
+This is the app that ships as `cl.nexostudios.app`, the Slint app's id, so
 it installs over it as an update: same key (CI signs a release with the
 repository's), a version code that continues the old numbering (see
 `app/build.gradle.kts`), and the same folders, so projects in recents,

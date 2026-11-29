@@ -700,7 +700,7 @@ mod tests {
             return;
         };
         let support = std::path::Path::new(&home).join("Library/Application Support");
-        let Some(bytes) = ["app.concat.editor", "org.standalones.concat"]
+        let Some(bytes) = ["cl.nexostudios.app", "org.standalones.concat"]
             .iter()
             .map(|id| {
                 support

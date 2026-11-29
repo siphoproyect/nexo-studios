@@ -46,9 +46,9 @@ restart the app; the language appears in Settings.
 
 | Platform | Folder |
 |---|---|
-| macOS | `~/Library/Application Support/app.concat.editor/locales/` |
-| Linux | `~/.config/app.concat.editor/locales/` |
-| Windows | `%APPDATA%\app.concat.editor\locales\` |
+| macOS | `~/Library/Application Support/cl.nexostudios.app/locales/` |
+| Linux | `~/.config/cl.nexostudios.app/locales/` |
+| Windows | `%APPDATA%\cl.nexostudios.app\locales\` |
 
 A file there with the code of a language Concat ships lays its lines over
 the shipped ones, so a correction is a file holding only the lines that

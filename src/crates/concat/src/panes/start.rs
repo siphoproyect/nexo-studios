@@ -189,8 +189,8 @@ fn default_location() -> String {
 /// and on Linux it is called what the desktop's language calls it.
 fn location_on(desktop: Option<PathBuf>, home: impl Fn(&str) -> String) -> String {
     desktop
-        .map(|desktop| desktop.join("Concat").to_string_lossy().into_owned())
-        .unwrap_or_else(|| home("Desktop/Concat"))
+        .map(|desktop| desktop.join("Nexo Studios").to_string_lossy().into_owned())
+        .unwrap_or_else(|| home("Desktop/Nexo Studios"))
 }
 
 /// What an unnamed project is called, in the interface's language: the name
@@ -474,7 +474,7 @@ impl StartPane {
             return;
         }
         if !projects::is_project(folder) {
-            studio.notify(&tf("start.notConcatProjectFolder", &[&path]), true);
+            studio.notify(&tf("start.notNexo StudiosProjectFolder", &[&path]), true);
             return;
         }
         if let Err(error) = studio.open_project_at(&path) {
@@ -601,9 +601,9 @@ mod tests {
         let home = |name: &str| format!("/home/{name}");
         assert_eq!(
             PathBuf::from(location_on(Some(PathBuf::from("/desk")), home)),
-            Path::new("/desk").join("Concat")
+            Path::new("/desk").join("Nexo Studios")
         );
-        assert_eq!(location_on(None, home), "/home/Desktop/Concat");
+        assert_eq!(location_on(None, home), "/home/Desktop/Nexo Studios");
     }
 
     /// The next untitled name skips every folder already there, and starts

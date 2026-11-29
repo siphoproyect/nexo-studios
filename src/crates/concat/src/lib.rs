@@ -163,7 +163,7 @@ pub(crate) fn closing(how: &str) {
 pub fn report_startup_failure(error: &slint::PlatformError) {
     let error = error.to_string();
     // "could not start" right after the topic: the smoke scripts look for it.
-    log::error!("start: could not start the window: {error}; Concat says so in a dialog and quits");
+    log::error!("start: could not start the window: {error}; Nexo Studios says so in a dialog and quits");
     platform::report_startup_failure(&error);
 }
 
@@ -401,7 +401,7 @@ fn start(project: Option<std::path::PathBuf>, smoke: Smoke) -> Result<(), slint:
                     terminating.set(true);
                     if let Err(error) = studio.close_project() {
                         log::error!(
-                            "close: saving {} before quitting failed: {error}; Concat quits without it",
+                            "close: saving {} before quitting failed: {error}; Nexo Studios quits without it",
                             studio.project_name
                         );
                     }
@@ -3116,7 +3116,7 @@ fn start(project: Option<std::path::PathBuf>, smoke: Smoke) -> Result<(), slint:
     // anything else can end the process, and the exit says it failed.
     if let Err(error) = &result {
         log::error!(
-            "close: the window could not run: {error}; Concat quits, and the next launch starts safe"
+            "close: the window could not run: {error}; Nexo Studios quits, and the next launch starts safe"
         );
         // The mark stays: the next launch starts safe.
         if let Some(watch) = &startup_mark {
@@ -3270,7 +3270,7 @@ fn stop_exports() {
     }
     if exporter.is_busy() {
         log::warn!(
-            "close: wanted the export stopped before quitting, but it ran on past {}; Concat quits anyway",
+            "close: wanted the export stopped before quitting, but it ran on past {}; Nexo Studios quits anyway",
             concat_log::span(EXPORT_PATIENCE)
         );
     }
@@ -3333,7 +3333,7 @@ fn safe_start() -> (Option<concat_host::jobs::Tripwire>, bool) {
         // good after any start that failed. So the line says all three.
         Err(_) if preferences.software_gpu => {
             log::info!(
-                "start: {how} · the setting that draws on the GPU is off (turned off in Settings, by --software, or by Concat 0.2.8 after a start that failed)"
+                "start: {how} · the setting that draws on the GPU is off (turned off in Settings, by --software, or by Nexo Studios 0.2.8 after a start that failed)"
             );
         }
         // The launch that set it has said so in `settle_start` already.

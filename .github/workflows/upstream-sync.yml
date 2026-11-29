@@ -1,0 +1,116 @@
+# Sincroniza este fork con Concat (jub0t/Concat), el proyecto del que viene.
+#
+# Corre todos los días: trae lo nuevo de upstream, lo mezcla sobre main y abre
+# un Pull Request. Si la mezcla es limpia y el CI pasa, el PR se integra solo.
+# Si hay conflictos, el PR queda abierto con la lista de archivos a resolver.
+#
+# El rebrand vive en archivos y líneas concretas (README, NOTICE, assets/,
+# identificador, canal de updates), así que los conflictos habituales son pocos
+# y siempre en los mismos sitios.
+name: Sincronizar con upstream
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Identidad de git
+        run: |
+          git config user.name  "nexo-sync"
+          git config user.email "nexo-sync@users.noreply.github.com"
+
+      - name: Traer Concat
+        id: fetch
+        run: |
+          git remote add upstream https://github.com/jub0t/Concat.git || true
+          git fetch upstream --tags
+          upstream_head=$(git rev-parse upstream/main)
+          echo "head=$upstream_head" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$upstream_head" HEAD; then
+            echo "nuevo=no" >> "$GITHUB_OUTPUT"
+            echo "Ya estamos al día con Concat."
+          else
+            echo "nuevo=si" >> "$GITHUB_OUTPUT"
+            echo "Hay cambios nuevos en Concat."
+          fi
+
+      - name: Mezclar sobre una rama
+        if: steps.fetch.outputs.nuevo == 'si'
+        id: merge
+        run: |
+          branch="sync/upstream-$(date +%Y%m%d)"
+          git checkout -B "$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          if git merge --no-edit upstream/main; then
+            echo "conflictos=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "conflictos=si" >> "$GITHUB_OUTPUT"
+            # Dejamos SIEMPRE nuestra versión en los archivos que definen la marca.
+            for f in README.md NOTICE.md TRADEMARK.md LICENSING.md \
+                     .github/workflows/upstream-sync.yml; do
+              git checkout --ours -- "$f" 2>/dev/null || true
+              git add "$f" 2>/dev/null || true
+            done
+            git checkout --ours -- assets/ 2>/dev/null || true
+            git add assets/ 2>/dev/null || true
+            # Lo que siga en conflicto se anota para resolver a mano.
+            git diff --name-only --diff-filter=U > /tmp/conflictos.txt || true
+            git -c core.editor=true merge --continue || git commit -am "merge upstream (con conflictos pendientes)"
+          fi
+          {
+            echo "pendientes<<EOF"
+            cat /tmp/conflictos.txt 2>/dev/null || true
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+          git push -u origin "$branch" --force
+
+      - name: Abrir el Pull Request
+        if: steps.fetch.outputs.nuevo == 'si'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cuerpo=$(mktemp)
+          {
+            echo "Cambios nuevos de [Concat](https://github.com/jub0t/Concat), traídos automáticamente."
+            echo
+            echo "Upstream: \`${{ steps.fetch.outputs.head }}\`"
+            echo
+            if [ "${{ steps.merge.outputs.conflictos }}" = "si" ]; then
+              echo "⚠️ **Hubo conflictos.** Los archivos de marca se resolvieron a favor de este fork."
+              echo
+              echo "Quedan por revisar a mano:"
+              echo '```'
+              echo "${{ steps.merge.outputs.pendientes }}"
+              echo '```'
+            else
+              echo "✅ Mezcla limpia. Si el CI pasa, se integra solo."
+            fi
+          } > "$cuerpo"
+
+          gh pr create \
+            --title "Sincronizar con Concat (${{ steps.fetch.outputs.head }})" \
+            --body-file "$cuerpo" \
+            --base main \
+            --head "${{ steps.merge.outputs.branch }}" || true
+
+          if [ "${{ steps.merge.outputs.conflictos }}" = "no" ]; then
+            gh pr merge "${{ steps.merge.outputs.branch }}" --squash --auto || true
+          fi

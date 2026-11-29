@@ -1,57 +1,45 @@
-# Licensing
+# Licencias
 
-Concat is copyright Jareer Abdullah, who offers it under two licences.
+Nexo Studios es un fork de **Concat**, copyright © Jareer Abdullah.
 
-## 1. AGPL-3.0-or-later
+## AGPL-3.0-or-later
 
-The source in this repository, and every release built from it, is licensed
-under the [GNU Affero General Public License, version 3 or later](LICENSE).
-You may use, study, change and share Concat under that licence's terms. If you
-distribute Concat, or a work based on it, or let people use a modified version
-over a network, you must offer them its complete source under the same
-licence.
+Todo el código de este repositorio, y cada build hecho a partir de él, está bajo
+la [GNU Affero General Public License, versión 3 o posterior](LICENSE). Puedes
+usarlo, estudiarlo, modificarlo, compartirlo y cobrar por él. A cambio, la
+licencia exige que:
 
-## 2. Commercial licence
+- quien reciba el programa, o una obra basada en él, reciba también su **código
+  fuente completo** bajo esta misma licencia;
+- lo mismo valga para quien lo use **a través de una red** (esa es la parte
+  «Affero»);
+- se conserven los avisos de copyright y se indique qué se cambió
+  ([`NOTICE.md`](NOTICE.md)).
 
-For anyone who cannot or will not meet the AGPL's terms, for example to ship
-Concat or its engine inside a closed-source product, to keep changes private,
-or to build on it without passing the licence on, Concat is available under a
-separate commercial licence, agreed in writing with its owner.
+Quien reciba una copia queda libre de redistribuirla, gratis o cobrando. Eso es
+parte del trato y no se puede restringir por contrato ni por términos de venta.
 
-To ask about one, email [jub0trd@gmail.com](mailto:jub0trd@gmail.com).
+## Licencia comercial
 
-Only a written agreement signed by the owner grants a commercial licence.
-Nothing in this repository, its issues, pull requests or discussions does.
+Concat se ofrece además bajo una licencia comercial separada, para quien necesite
+cerrar el código o no pueda cumplir la AGPL.
 
-A commercial licence says, in writing, what it covers.
+**Esa licencia solo la otorga Jareer Abdullah, por escrito**
+([jub0trd@gmail.com](mailto:jub0trd@gmail.com)). Nexo Studios no es titular del
+copyright de Concat y **no puede vender, sublicenciar ni prometer** licencias
+comerciales de este código. Si un cliente necesita una versión de código cerrado,
+hay que hablar con el autor de Concat.
 
-## Codec patents
+## Patentes de códecs
 
-Neither licence grants any rights under patents on media formats such as
-H.264, HEVC or AAC. Concat encodes and decodes those formats through the
-operating system's and the hardware's own codecs where it can, which their
-makers license; anyone who distributes Concat, or builds on it, is
-responsible for any patent licences their own use requires.
+Ninguna licencia aquí otorga derechos sobre patentes de formatos como H.264, HEVC
+o AAC. Nexo Studios codifica y decodifica con los códecs del sistema operativo y
+del hardware donde puede; quien distribuya el programa es responsable de las
+licencias de patente que su propio uso requiera.
 
-## Third-party components
+## Componentes de terceros
 
-Concat includes and links third-party software, fonts and models, listed in
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Each keeps its own licence,
-and neither of the licences above covers it. Some of them (Slint under its
-GPL-3.0 option, and the Robust Video Matting weights, which are GPL-3.0 and
-downloaded on demand) cannot go into a closed-source build as they are; a
-commercial licence says how each is handled. The FFmpeg builds Concat ships
-are LGPL, which a closed-source build may link if its users can relink it
-against their own FFmpeg.
-
-## Contributions
-
-Contributions come in under the MIT No Attribution licence, with a sign-off;
-[`CLA.md`](CLA.md) has the terms. That licence lets anyone use a contribution
-for anything, so both licences above can cover it, and contributors keep
-their copyright and every right to use their own work.
-
-## The name
-
-Neither licence grants rights in the Concat name or logo. See
-[`TRADEMARK.md`](TRADEMARK.md).
+Están listados en [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) y cada uno
+mantiene su licencia. Algunos (Slint bajo su opción GPL-3.0 y los pesos de Robust
+Video Matting, GPL-3.0) no pueden entrar en un build de código cerrado tal como
+están. Los builds de FFmpeg que se incluyen son LGPL.

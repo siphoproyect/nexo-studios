@@ -133,7 +133,7 @@ impl Preview {
     }
 
     /// Takes the ANativeWindow of the preview's Surface (from
-    /// `ConcatNative.windowFromSurface`, whose reference this now owns) and
+    /// `NexoNative.windowFromSurface`, whose reference this now owns) and
     /// draws on it: `mode` "vulkan" (falling back to OpenGL ES), "gl" or
     /// "cpu". Which renderer took it.
     pub fn attach_surface(

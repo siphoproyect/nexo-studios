@@ -15,9 +15,9 @@ Without the app:
 
 | System | Folder |
 |---|---|
-| Windows | `%LOCALAPPDATA%\app.concat.editor\logs` |
-| macOS | `~/Library/Application Support/app.concat.editor/logs` |
-| Linux | `~/.local/share/app.concat.editor/logs` |
+| Windows | `%LOCALAPPDATA%\cl.nexostudios.app\logs` |
+| macOS | `~/Library/Application Support/cl.nexostudios.app/logs` |
+| Linux | `~/.local/share/cl.nexostudios.app/logs` |
 
 On Android, **Settings › About › Share the log** hands this run's file and the
 one before it to the phone's share sheet (and leaves a copy in
