@@ -21,7 +21,7 @@ La AGPL pide que un trabajo modificado diga qué cambió. En este fork:
 3. El binario pasa de `concat` a `nexosestudio`.
 4. El ícono y el logotipo son obra original de Nexos Estudio Edit. Los de Concat se
    retiraron por completo, como pide su política de marca.
-5. El canal de actualizaciones apunta a `siphoproyect/nexos-estudio`. El espejo de
+5. El canal de actualizaciones apunta a `siphoproyect/nexos-estudio-edit`. El espejo de
    los modelos de IA sigue apuntando a las releases de Concat, que son públicas.
 6. Los paquetes de macOS, Windows, Linux y Arch cambian de nombre y de rutas.
 7. Se añadió un flujo que sincroniza este fork con Concat a diario.

@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-AGPL%20v3-0568FD?style=flat" alt="AGPL-3.0-or-later" /></a>
-  <a href="https://github.com/siphoproyect/nexos-estudio/releases"><img src="https://img.shields.io/github/downloads/siphoproyect/nexos-estudio/total?style=flat&label=Descargas" alt="Descargas" /></a>
+  <a href="https://github.com/siphoproyect/nexos-estudio-edit/releases"><img src="https://img.shields.io/github/downloads/siphoproyect/nexos-estudio-edit/total?style=flat&label=Descargas" alt="Descargas" /></a>
 </p>
 
 ---
@@ -32,7 +32,7 @@ internet una vez bajados los modelos.
 ## Descargar
 
 Los instaladores de cada plataforma están en
-[Releases](https://github.com/siphoproyect/nexos-estudio/releases).
+[Releases](https://github.com/siphoproyect/nexos-estudio-edit/releases).
 
 - **Windows** · `NexosEstudio-*-windows-x86_64-setup.exe`. Si SmartScreen lo frena: *Más información* › *Ejecutar de todas formas*.
 - **macOS** · `NexosEstudio-*-macos-arm64.dmg` (Apple Silicon) o `-x86_64.dmg` (Intel). Si macOS se niega a abrirlo: `xattr -dr com.apple.quarantine "/Applications/Nexos Estudio Edit.app"`.

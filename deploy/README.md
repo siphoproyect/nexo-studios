@@ -6,8 +6,8 @@ video solo.
 ## Levantarlo
 
 ```sh
-git clone https://github.com/siphoproyect/nexos-estudio.git
-cd nexos-estudio
+git clone https://github.com/siphoproyect/nexos-estudio-edit.git
+cd nexos-estudio-edit
 NEXOS_TRABAJO=/ruta/a/tus/videos docker compose -f deploy/docker-compose.yml up -d --build
 ```
 

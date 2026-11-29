@@ -22,11 +22,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN set -eux; \
     if [ -n "$DEB_URL" ]; then url="$DEB_URL"; \
     elif [ "$VERSION" = "latest" ]; then \
-      url=$(curl -fsSL https://api.github.com/repos/siphoproyect/nexos-estudio/releases/latest \
+      url=$(curl -fsSL https://api.github.com/repos/siphoproyect/nexos-estudio-edit/releases/latest \
             | jq -r --arg a "$ARCH" '.assets[] | select(.name | test("linux-" + $a + ".*\\.deb$")) | .browser_download_url' \
             | head -1); \
     else \
-      url="https://github.com/siphoproyect/nexos-estudio/releases/download/${VERSION}/NexosEstudio-${VERSION#v}-linux-${ARCH}.deb"; \
+      url="https://github.com/siphoproyect/nexos-estudio-edit/releases/download/${VERSION}/NexosEstudio-${VERSION#v}-linux-${ARCH}.deb"; \
     fi; \
     test -n "$url" || { echo "No encontré el .deb. Pasa --build-arg DEB_URL=..."; exit 1; }; \
     echo "Bajando $url"; \
