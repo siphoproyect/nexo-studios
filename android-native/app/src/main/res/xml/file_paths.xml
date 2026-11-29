@@ -5,5 +5,5 @@
      gallery, and the log Settings shares. -->
 <paths>
     <cache-path name="exports" path="exports/" />
-    <files-path name="logs" path="cl.nexostudios.app/logs/" />
+    <files-path name="logs" path="cl.nexosestudio.app/logs/" />
 </paths>

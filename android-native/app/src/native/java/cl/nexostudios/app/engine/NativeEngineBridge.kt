@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Jareer Abdullah
 
-package cl.nexostudios.app.engine
+package cl.nexosestudio.app.engine
 
 import android.content.Context
 import android.util.Log
 import android.view.Surface
-import cl.nexostudios.app.NexoNative
+import cl.nexosestudio.app.NexosNative
 import java.io.File
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -39,12 +39,12 @@ class NativeEngineBridge(context: Context) : EngineBridge {
 
     init {
         // Loads the library, and hands it the JavaVM and Context first.
-        NexoNative.init(context.applicationContext, context.filesDir.absolutePath)
+        NexosNative.init(context.applicationContext, context.filesDir.absolutePath)
         // Settings, recents, templates and models in one folder, the one the
         // Slint app used (its XDG bases were the files folder, under the
         // host's identifier), so an update over it keeps every project in
         // recents, the downloaded models and the settings.
-        val home = File(context.filesDir, "cl.nexostudios.app").apply { mkdirs() }
+        val home = File(context.filesDir, "cl.nexosestudio.app").apply { mkdirs() }
         api = EditorApi(
             home.absolutePath,
             home.absolutePath,
@@ -72,7 +72,7 @@ class NativeEngineBridge(context: Context) : EngineBridge {
 
 private class NativePreview(private val preview: Preview) : PreviewBridge {
     override fun attachSurface(surface: Surface, width: Int, height: Int, mode: String) {
-        val window = NexoNative.windowFromSurface(surface)
+        val window = NexosNative.windowFromSurface(surface)
         if (window == 0L) return
         try {
             val described = preview.attachSurface(window.toULong(), width.toUInt(), height.toUInt(), mode)

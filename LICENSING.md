@@ -1,6 +1,6 @@
 # Licencias
 
-Nexo Studios es un fork de **Concat**, copyright © Jareer Abdullah.
+Nexos Estudio es un fork de **Concat**, copyright © Jareer Abdullah.
 
 ## AGPL-3.0-or-later
 
@@ -25,7 +25,7 @@ Concat se ofrece además bajo una licencia comercial separada, para quien necesi
 cerrar el código o no pueda cumplir la AGPL.
 
 **Esa licencia solo la otorga Jareer Abdullah, por escrito**
-([jub0trd@gmail.com](mailto:jub0trd@gmail.com)). Nexo Studios no es titular del
+([jub0trd@gmail.com](mailto:jub0trd@gmail.com)). Nexos Estudio no es titular del
 copyright de Concat y **no puede vender, sublicenciar ni prometer** licencias
 comerciales de este código. Si un cliente necesita una versión de código cerrado,
 hay que hablar con el autor de Concat.
@@ -33,7 +33,7 @@ hay que hablar con el autor de Concat.
 ## Patentes de códecs
 
 Ninguna licencia aquí otorga derechos sobre patentes de formatos como H.264, HEVC
-o AAC. Nexo Studios codifica y decodifica con los códecs del sistema operativo y
+o AAC. Nexos Estudio codifica y decodifica con los códecs del sistema operativo y
 del hardware donde puede; quien distribuya el programa es responsable de las
 licencias de patente que su propio uso requiera.
 

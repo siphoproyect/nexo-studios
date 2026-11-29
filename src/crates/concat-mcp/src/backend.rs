@@ -111,7 +111,7 @@ fn locate() -> Result<(SocketAddr, String), String> {
     match discovery::read(&path)? {
         Some(listing) => Ok((listing.address, listing.token)),
         None => Err(
-            "the Nexo Studios window is not serving the API: open Nexo Studios, then Settings > Automation, and turn on Scripts and apps"
+            "the Nexos Estudio window is not serving the API: open Nexos Estudio, then Settings > Automation, and turn on Scripts and apps"
                 .to_owned(),
         ),
     }
@@ -146,7 +146,7 @@ impl Backend for Window {
             Err(error)
                 if error
                     .message
-                    .starts_with("the connection to the Nexo Studios server") =>
+                    .starts_with("the connection to the Nexos Estudio server") =>
             {
                 let again = Window::find().map_err(|why| {
                     ApiError::failed(format!(

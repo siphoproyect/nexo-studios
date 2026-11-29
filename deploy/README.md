@@ -1,4 +1,4 @@
-# Nexo Studios en el servidor
+# Nexos Estudio en el servidor
 
 Deja el motor corriendo sin ventana, para que un agente de IA edite y exporte
 video solo.
@@ -6,9 +6,9 @@ video solo.
 ## Levantarlo
 
 ```sh
-git clone https://github.com/siphoproyect/nexo-studios.git
-cd nexo-studios
-NEXO_TRABAJO=/ruta/a/tus/videos docker compose -f deploy/docker-compose.yml up -d --build
+git clone https://github.com/siphoproyect/nexos-estudio.git
+cd nexos-estudio
+NEXOS_TRABAJO=/ruta/a/tus/videos docker compose -f deploy/docker-compose.yml up -d --build
 ```
 
 La imagen instala el `.deb` que genera el CI de este repositorio, así que **necesita
@@ -16,7 +16,7 @@ que exista al menos una release**. Mientras no la haya, pásale el paquete a man
 
 ```sh
 docker compose -f deploy/docker-compose.yml build \
-  --build-arg DEB_URL=https://.../NexoStudios-0.2.13-linux-x86_64.deb
+  --build-arg DEB_URL=https://.../NexosEstudio-0.2.13-linux-x86_64.deb
 ```
 
 ## Conectarle un agente
@@ -24,7 +24,7 @@ docker compose -f deploy/docker-compose.yml build \
 El servidor MCP habla por stdin/stdout:
 
 ```sh
-claude mcp add nexostudios -- docker exec -i nexostudios nexostudios --mcp headless
+claude mcp add nexosestudio -- docker exec -i nexosestudio nexosestudio --mcp headless
 ```
 
 En n8n o en cualquier script, el mismo comando sirve como proceso hijo.
@@ -33,7 +33,7 @@ En n8n o en cualquier script, el mismo comando sirve como proceso hijo.
 
 | Dentro | Fuera | Para qué |
 |---|---|---|
-| `/trabajo` | `$NEXO_TRABAJO` | Material de entrada, proyectos y exportaciones |
+| `/trabajo` | `$NEXOS_TRABAJO` | Material de entrada, proyectos y exportaciones |
 | `/home/nexo/.local/share` | volumen `nexo-datos` | Modelos de IA, se bajan una vez |
 | `/home/nexo/.config` | volumen `nexo-config` | Configuración |
 

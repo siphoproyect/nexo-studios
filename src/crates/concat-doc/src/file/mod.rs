@@ -214,22 +214,22 @@ pub enum Refused {
 impl fmt::Display for Refused {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Refused::NotText => f.write_str("this is not a Nexo Studios project: it is not text"),
+            Refused::NotText => f.write_str("this is not a Nexos Estudio project: it is not text"),
             Refused::NotJson(why) => write!(f, "this project's file is damaged: {why}"),
-            Refused::NotAProject => f.write_str("this is not a Nexo Studios project"),
+            Refused::NotAProject => f.write_str("this is not a Nexos Estudio project"),
             Refused::Earlier => f.write_str(
-                "this project was saved by an earlier Nexo Studios, whose projects this one does not open",
+                "this project was saved by an earlier Nexos Estudio, whose projects this one does not open",
             ),
             Refused::Later(edition) => write!(
                 f,
-                "this project was saved by a later Nexo Studios, in edition {edition} of its format; \
+                "this project was saved by a later Nexos Estudio, in edition {edition} of its format; \
                  this one reads edition {EDITION}"
             ),
             Refused::Needs(features) => {
                 let names: Vec<String> = features.iter().map(|f| format!("\"{f}\"")).collect();
                 write!(
                     f,
-                    "this project needs a later Nexo Studios: it uses {}, which this one does not have",
+                    "this project needs a later Nexos Estudio: it uses {}, which this one does not have",
                     names.join(" and ")
                 )
             }

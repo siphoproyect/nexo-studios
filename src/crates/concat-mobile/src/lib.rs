@@ -272,7 +272,7 @@ impl Engine {
     }
 
     /// Takes the ANativeWindow of the preview's Surface (from
-    /// `NexoNative.windowFromSurface`, whose reference this now owns) and
+    /// `NexosNative.windowFromSurface`, whose reference this now owns) and
     /// draws on it. `mode` is "vulkan" (wgpu on Vulkan, falling back to
     /// OpenGL ES), "gl" (wgpu on OpenGL ES) or "cpu" (the CPU compositor
     /// into the window's locked buffer). Returns which renderer took it.

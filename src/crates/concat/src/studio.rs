@@ -3630,8 +3630,8 @@ mod tests {
     #[test]
     fn home_folder_is_under_home_with_native_separators() {
         let home = std::env::home_dir().expect("a home directory");
-        let folder = std::path::PathBuf::from(home_folder("Desktop/Nexo Studios"));
-        assert_eq!(folder, home.join("Desktop").join("Nexo Studios"));
+        let folder = std::path::PathBuf::from(home_folder("Desktop/Nexos Estudio"));
+        assert_eq!(folder, home.join("Desktop").join("Nexos Estudio"));
         #[cfg(windows)]
         assert!(!folder.to_string_lossy().contains('/'));
     }

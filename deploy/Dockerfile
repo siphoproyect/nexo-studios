@@ -1,4 +1,4 @@
-# Nexo Studios en modo headless, para que los agentes editen video en el servidor.
+# Nexos Estudio en modo headless, para que los agentes editen video en el servidor.
 #
 # Instala el .deb que genera el CI de este mismo repositorio. No compila nada,
 # así que levanta en minutos y no necesita Rust ni 16 GB de RAM.
@@ -22,17 +22,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN set -eux; \
     if [ -n "$DEB_URL" ]; then url="$DEB_URL"; \
     elif [ "$VERSION" = "latest" ]; then \
-      url=$(curl -fsSL https://api.github.com/repos/siphoproyect/nexo-studios/releases/latest \
+      url=$(curl -fsSL https://api.github.com/repos/siphoproyect/nexos-estudio/releases/latest \
             | jq -r --arg a "$ARCH" '.assets[] | select(.name | test("linux-" + $a + ".*\\.deb$")) | .browser_download_url' \
             | head -1); \
     else \
-      url="https://github.com/siphoproyect/nexo-studios/releases/download/${VERSION}/NexoStudios-${VERSION#v}-linux-${ARCH}.deb"; \
+      url="https://github.com/siphoproyect/nexos-estudio/releases/download/${VERSION}/NexosEstudio-${VERSION#v}-linux-${ARCH}.deb"; \
     fi; \
     test -n "$url" || { echo "No encontré el .deb. Pasa --build-arg DEB_URL=..."; exit 1; }; \
     echo "Bajando $url"; \
-    curl -fsSL "$url" -o /tmp/nexostudios.deb; \
-    apt-get update && apt-get install -y --no-install-recommends /tmp/nexostudios.deb; \
-    rm -f /tmp/nexostudios.deb; \
+    curl -fsSL "$url" -o /tmp/nexosestudio.deb; \
+    apt-get update && apt-get install -y --no-install-recommends /tmp/nexosestudio.deb; \
+    rm -f /tmp/nexosestudio.deb; \
     rm -rf /var/lib/apt/lists/*
 
 # Usuario sin privilegios: el agente escribe solo en sus carpetas.
@@ -45,4 +45,4 @@ ENV CONCAT_MCP_ROOTS=/trabajo
 VOLUME ["/trabajo"]
 
 # Sin ventana: el motor corre solo.
-ENTRYPOINT ["nexostudios", "--mcp", "headless"]
+ENTRYPOINT ["nexosestudio", "--mcp", "headless"]

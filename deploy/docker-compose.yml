@@ -1,18 +1,18 @@
-# Nexo Studios headless en el servidor de la casa.
+# Nexos Estudio headless en el servidor de la casa.
 #
 #   docker compose -f deploy/docker-compose.yml up -d --build
 #
 # El servidor MCP habla por stdin/stdout, así que un agente se conecta con:
-#   docker exec -i nexostudios nexostudios --mcp headless
+#   docker exec -i nexosestudio nexosestudio --mcp headless
 services:
-  nexostudios:
+  nexosestudio:
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        VERSION: ${NEXO_VERSION:-latest}
-        ARCH: ${NEXO_ARCH:-x86_64}
-    container_name: nexostudios
+        VERSION: ${NEXOS_VERSION:-latest}
+        ARCH: ${NEXOS_ARCH:-x86_64}
+    container_name: nexosestudio
     restart: unless-stopped
     stdin_open: true
     tty: false
@@ -21,7 +21,7 @@ services:
       CONCAT_MCP_ROOTS: /trabajo
     volumes:
       # Material de entrada y salida. Ajusta la ruta de la izquierda a la del servidor.
-      - ${NEXO_TRABAJO:-./trabajo}:/trabajo
+      - ${NEXOS_TRABAJO:-./trabajo}:/trabajo
       # Los modelos de IA se bajan una vez y quedan cacheados aquí.
       - nexo-config:/home/nexo/.config
       - nexo-datos:/home/nexo/.local/share

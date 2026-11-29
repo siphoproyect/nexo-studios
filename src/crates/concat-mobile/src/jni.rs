@@ -4,17 +4,17 @@
 //! The two things UniFFI cannot carry: the app's `Context` (which cpal's
 //! AAudio host reads through ndk-context to size its buffers) and a
 //! `Surface` (whose ANativeWindow the render thread draws on). Both are
-//! plain JNI functions on `cl.nexostudios.app.NexoNative`, which the
+//! plain JNI functions on `cl.nexosestudio.app.NexosNative`, which the
 //! Kotlin side reaches after `System.loadLibrary("concat_mobile")`.
 
 use jni_sys::{JNIEnv, jclass, jlong, jobject, jstring};
 
-/// `NexoNative.init(context, files)`: the log - a file in the app's
+/// `NexosNative.init(context, files)`: the log - a file in the app's
 /// folder, which Settings shares, and logcat - and the JavaVM and Context
 /// for ndk-context. `files` is the app's private files folder. Once per
 /// process; later calls do nothing.
 #[unsafe(no_mangle)]
-pub unsafe extern "system" fn Java_cl_nexostudios_app_NexoNative_init(
+pub unsafe extern "system" fn Java_cl_nexosestudio_app_NexosNative_init(
     env: *mut JNIEnv,
     _class: jclass,
     context: jobject,
@@ -38,12 +38,12 @@ pub unsafe extern "system" fn Java_cl_nexostudios_app_NexoNative_init(
             let global = functions.NewGlobalRef.expect("NewGlobalRef")(env, context);
             ndk_context::initialize_android_context(vm.cast(), global.cast());
         }
-        log::info!("Nexo Studios {} starting", env!("CARGO_PKG_VERSION"));
+        log::info!("Nexos Estudio {} starting", env!("CARGO_PKG_VERSION"));
     });
 }
 
 /// The log, as the desktop and the Slint app before this one kept it: a
-/// file under the app's data folder - `files/cl.nexostudios.app/logs`, the
+/// file under the app's data folder - `files/cl.nexosestudio.app/logs`, the
 /// folder the engine's settings and models are in - with every line also
 /// in logcat, and panics and native crashes written into it.
 fn open_log(files: Option<&str>) {
@@ -98,11 +98,11 @@ unsafe fn string_of(env: *mut JNIEnv, string: jstring) -> Option<String> {
     }
 }
 
-/// `NexoNative.windowFromSurface(surface)`: the Surface's ANativeWindow
+/// `NexosNative.windowFromSurface(surface)`: the Surface's ANativeWindow
 /// with one reference acquired, as a long, or 0. `Engine.attachSurface`
 /// takes that reference over.
 #[unsafe(no_mangle)]
-pub unsafe extern "system" fn Java_cl_nexostudios_app_NexoNative_windowFromSurface(
+pub unsafe extern "system" fn Java_cl_nexosestudio_app_NexosNative_windowFromSurface(
     env: *mut JNIEnv,
     _class: jclass,
     surface: jobject,

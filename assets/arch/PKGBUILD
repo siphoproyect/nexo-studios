@@ -1,10 +1,10 @@
 # Maintainer: noxygalaxy <noxycraftyt@gmail.com>
-pkgname=nexostudios
+pkgname=nexosestudio
 pkgver=${CONCAT_VERSION:?CONCAT_VERSION must be set}
 pkgrel=1
 pkgdesc="Free and open source video editor"
 arch=('x86_64' 'aarch64')
-url="https://github.com/siphoproyect/nexo-studios"
+url="https://github.com/siphoproyect/nexos-estudio"
 license=('AGPL-3.0-or-later')
 depends=('glibc' 'gtk3' 'fontconfig' 'freetype2' 'libxkbcommon' 'mesa' 'alsa-lib')
 options=('!strip' '!debug')
@@ -13,17 +13,17 @@ source=()
 stage=${CONCAT_STAGE:?CONCAT_STAGE must point at the staged folder}
 
 package() {
-  install -Dm755 "$stage/concat" "$pkgdir/opt/nexostudios/concat"
-  install -d "$pkgdir/opt/nexostudios/lib"
-  cp -a "$stage"/lib/. "$pkgdir/opt/nexostudios/lib/"
+  install -Dm755 "$stage/concat" "$pkgdir/opt/nexosestudio/concat"
+  install -d "$pkgdir/opt/nexosestudio/lib"
+  cp -a "$stage"/lib/. "$pkgdir/opt/nexosestudio/lib/"
 
   install -d "$pkgdir/usr/bin"
-  printf '#!/bin/sh\nexec /opt/nexostudios/concat "$@"\n' > "$pkgdir/usr/bin/nexostudios"
-  chmod 755 "$pkgdir/usr/bin/nexostudios"
-  install -Dm644 "$stage/nexostudios.desktop" "$pkgdir/usr/share/applications/nexostudios.desktop"
-  sed -i 's|^Exec=concat|Exec=/opt/nexostudios/concat %U|' "$pkgdir/usr/share/applications/nexostudios.desktop"
-  install -Dm644 "$stage/nexostudios.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/nexostudios.png"
+  printf '#!/bin/sh\nexec /opt/nexosestudio/concat "$@"\n' > "$pkgdir/usr/bin/nexosestudio"
+  chmod 755 "$pkgdir/usr/bin/nexosestudio"
+  install -Dm644 "$stage/nexosestudio.desktop" "$pkgdir/usr/share/applications/nexosestudio.desktop"
+  sed -i 's|^Exec=concat|Exec=/opt/nexosestudio/concat %U|' "$pkgdir/usr/share/applications/nexosestudio.desktop"
+  install -Dm644 "$stage/nexosestudio.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/nexosestudio.png"
 
-  install -Dm644 "$stage/LICENSE" "$pkgdir/usr/share/licenses/nexostudios/LICENSE"
-  install -Dm644 "$stage/THIRD_PARTY_NOTICES.md" "$pkgdir/usr/share/licenses/nexostudios/THIRD_PARTY_NOTICES.md"
+  install -Dm644 "$stage/LICENSE" "$pkgdir/usr/share/licenses/nexosestudio/LICENSE"
+  install -Dm644 "$stage/THIRD_PARTY_NOTICES.md" "$pkgdir/usr/share/licenses/nexosestudio/THIRD_PARTY_NOTICES.md"
 }

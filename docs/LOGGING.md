@@ -15,9 +15,9 @@ Without the app:
 
 | System | Folder |
 |---|---|
-| Windows | `%LOCALAPPDATA%\cl.nexostudios.app\logs` |
-| macOS | `~/Library/Application Support/cl.nexostudios.app/logs` |
-| Linux | `~/.local/share/cl.nexostudios.app/logs` |
+| Windows | `%LOCALAPPDATA%\cl.nexosestudio.app\logs` |
+| macOS | `~/Library/Application Support/cl.nexosestudio.app/logs` |
+| Linux | `~/.local/share/cl.nexosestudio.app/logs` |
 
 On Android, **Settings › About › Share the log** hands this run's file and the
 one before it to the phone's share sheet (and leaves a copy in

@@ -69,8 +69,8 @@ impl std::fmt::Display for LockError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             LockError::Held(owner) => match owner.pid {
-                Some(pid) => write!(f, "open in another Nexo Studios (process {pid})"),
-                None => f.write_str("open in another Nexo Studios"),
+                Some(pid) => write!(f, "open in another Nexos Estudio (process {pid})"),
+                None => f.write_str("open in another Nexos Estudio"),
             },
             LockError::Io(why) => f.write_str(why),
         }
