@@ -56,19 +56,47 @@ tar -xf "$work/opus-$opus_version.tar.gz" -C "$work"
 )
 
 # --- libvpx (BSD), VP8 and VP9 ----------------------------------------
+# libvpx carries its own hand-written configure, with one named target
+# per macOS release. When the machine is newer than any target it knows
+# - a Darwin 24 runner against a libvpx that stops at darwin23 - it
+# quietly falls back to generic-gnu and links with ELF flags, and the
+# build dies on `ld: unknown options: -z -soname --version-script`.
+# So the target is named here, trying the newest first and stepping back
+# until one is accepted: that keeps working when the runners move on.
 fetch "https://github.com/webmproject/libvpx/archive/refs/tags/v$vpx_version.tar.gz" \
       "libvpx-$vpx_version.tar.gz"
 rm -rf "$work/libvpx-$vpx_version"
 tar -xf "$work/libvpx-$vpx_version.tar.gz" -C "$work"
 (
   cd "$work/libvpx-$vpx_version"
-  ./configure --prefix="$out" \
-              --enable-shared --disable-static \
-              --disable-examples --disable-tools --disable-docs \
-              --disable-unit-tests --enable-vp9-highbitdepth
+  case "$(uname -m)" in
+    arm64) cpu=arm64 ;;
+    *)     cpu=x86_64 ;;
+  esac
+  darwin_now=$(uname -r | cut -d. -f1)
+  configured=0
+  for n in $(seq "$darwin_now" -1 17); do
+    target="$cpu-darwin$n-gcc"
+    echo "Trying libvpx target $target"
+    if ./configure --prefix="$out" --target="$target" \
+                   --enable-shared --disable-static \
+                   --disable-examples --disable-tools --disable-docs \
+                   --disable-unit-tests --enable-vp9-highbitdepth; then
+      configured=1
+      echo "libvpx target: $target"
+      break
+    fi
+    make distclean >/dev/null 2>&1 || true
+  done
+  [ "$configured" -eq 1 ] || { echo "no libvpx darwin target was accepted" >&2; exit 1; }
   make -j"$jobs"
   make install
 )
+# generic-gnu leaves ELF .so files behind; the app needs Mach-O dylibs.
+if ls "$out"/lib/libvpx.so* >/dev/null 2>&1; then
+  echo "libvpx was built for Linux, not macOS" >&2
+  exit 1
+fi
 
 # --- dav1d (BSD), the AV1 decoder -------------------------------------
 fetch "https://downloads.videolan.org/pub/videolan/dav1d/$dav1d_version/dav1d-$dav1d_version.tar.xz" \
