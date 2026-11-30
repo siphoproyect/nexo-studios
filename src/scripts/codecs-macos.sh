@@ -119,7 +119,12 @@ rm -rf "$work/SVT-AV1-v$svtav1_version"
 tar -xf "$work/svt-av1-$svtav1_version.tar.gz" -C "$work"
 (
   cd "$work/SVT-AV1-v$svtav1_version"
+  # SVT-AV1 vendors cpuinfo, whose CMakeLists still asks for compatibility
+  # with CMake 3.1. CMake 4 refuses that outright, so Homebrew's cmake
+  # stops at «CMake Error at third_party/cpuinfo/CMakeLists.txt:1». This
+  # is the escape hatch CMake 4 ships for exactly that case.
   cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DCMAKE_INSTALL_PREFIX="$out" \
         -DCMAKE_INSTALL_LIBDIR=lib \
         -DCMAKE_OSX_DEPLOYMENT_TARGET="$macos_min" \
