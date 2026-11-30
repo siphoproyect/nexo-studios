@@ -313,8 +313,13 @@ jobs:
         if: matrix.platform == 'macos'
         run: |
           set -euo pipefail
-          brew install cmake dylibbundler pkgconf nasm libvpx svt-av1 opus dav1d
-          echo "versions=$(brew list --versions libvpx svt-av1 opus dav1d | shasum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+          # Only the build tools. The codecs themselves are built from
+          # source by src/scripts/codecs-macos.sh, for the macOS the app
+          # declares: Homebrew only bottles for the three newest
+          # releases, and its copies raised the app's real minimum to
+          # macOS 14 (#342).
+          brew install cmake meson ninja dylibbundler pkgconf nasm
+          echo "versions=$(shasum src/scripts/codecs-macos.sh | cut -c1-16)" >> "$GITHUB_OUTPUT"
       - name: FFmpeg for macOS (cached)
         id: ffmpeg-macos
         if: matrix.platform == 'macos'
@@ -1173,6 +1178,6 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Concat-${{ matrix.platform }}-${{ matrix.arch }}
+          name: NexosEstudioEdit-${{ matrix.platform }}-${{ matrix.arch }}
           path: stage/*
           if-no-files-found: error

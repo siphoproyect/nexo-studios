@@ -11,9 +11,13 @@
 # architecture, natively - an Apple silicon runner for arm64, an Intel one
 # for x86_64.
 #
-# The royalty-free codecs come from Homebrew, each under a BSD licence:
-# libvpx (VP9 with alpha), SVT-AV1 (AV1), Opus, and dav1d (AV1 decoding).
-#   brew install libvpx svt-av1 opus dav1d pkgconf nasm
+# The royalty-free codecs - libvpx (VP9 with alpha), SVT-AV1 (AV1), Opus
+# and dav1d (AV1 decoding), each under a BSD licence - are built from
+# source into this same prefix by scripts/codecs-macos.sh, which runs
+# first. They used to come from Homebrew, but Homebrew only bottles for
+# the three newest macOS releases, so its copies raised the app's real
+# minimum to macOS 14 and it died at launch on anything older (#342).
+#   brew install cmake meson ninja pkgconf nasm dylibbundler
 # nasm is the x86_64 build's assembler; arm64 needs none.
 set -euo pipefail
 
@@ -23,6 +27,15 @@ version=${FFMPEG_VERSION:-8.1}
 # The oldest macOS the app runs on (#342).
 macos_min=${MACOSX_DEPLOYMENT_TARGET:-12.0}
 jobs=$(sysctl -n hw.ncpu 2>/dev/null || echo 4)
+
+# The codecs live in the same prefix, so FFmpeg's configure finds them
+# there and nowhere else - never in Homebrew's.
+export PKG_CONFIG_PATH="$out/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+export MACOSX_DEPLOYMENT_TARGET="$macos_min"
+
+if [ ! -f "$out/lib/pkgconfig/opus.pc" ]; then
+  "$(dirname "$0")/codecs-macos.sh" "$out"
+fi
 
 work=${FFMPEG_WORK_DIR:-$workspace/vendor/ffmpeg/src}
 src=$work/ffmpeg-$version
@@ -45,8 +58,8 @@ echo "Building FFmpeg $version for macOS $(uname -m), from macOS $macos_min, int
   --enable-shared --disable-static \
   --disable-programs --disable-doc --disable-debug \
   --disable-avdevice \
-  --extra-cflags="-mmacosx-version-min=$macos_min" \
-  --extra-ldflags="-mmacosx-version-min=$macos_min" \
+  --extra-cflags="-mmacosx-version-min=$macos_min -I$out/include" \
+  --extra-ldflags="-mmacosx-version-min=$macos_min -L$out/lib" \
   `# LGPL: no --enable-gpl and no --enable-nonfree, so nothing GPL can be` \
   `# linked in even if the machine has it.` \
   --enable-videotoolbox --enable-audiotoolbox \
